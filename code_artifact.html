@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чей ты литературный двойник по типу воспитания?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       ДИЗАЙН-ТОКЕНЫ И БАЗОВЫЕ СТИЛИ (Книжно-журнальная эстетика)
+       ========================================================================== */
+    :root {
+      --bg-paper: #F8F4EC;
+      --bg-card: #FFFDF9;
+      --bg-subtle: #F2ECE1;
+      --border-soft: #E5DCCB;
+      --border-strong: #D4C6AE;
+      --text-ink: #1E2A26;
+      --text-muted: #57625D;
+      --accent-terracotta: #A64B3C;
+      --accent-terracotta-hover: #8E3D30;
+      --accent-gold: #C49246;
+      --accent-gold-soft: rgba(196, 146, 70, 0.14);
+      --accent-terracotta-soft: rgba(166, 75, 60, 0.10);
+      --shadow-card: 0 10px 30px rgba(30, 42, 38, 0.05), 0 1px 3px rgba(30, 42, 38, 0.04);
+      --shadow-hover: 0 14px 36px rgba(30, 42, 38, 0.09), 0 2px 6px rgba(30, 42, 38, 0.05);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(196, 146, 70, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 88% 90%, rgba(166, 75, 60, 0.06) 0%, transparent 42%);
+      color: var(--text-ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Контейнер приложения */
+    .app-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Экраны и плавные переходы */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Типографика */
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      color: var(--text-ink);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--accent-terracotta);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(30, 42, 38, 0.03);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 32px;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      padding: 14px 26px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      user-select: none;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background: var(--accent-terracotta);
+      color: #FFFDF9;
+      box-shadow: 0 6px 18px rgba(166, 75, 60, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-terracotta-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(166, 75, 60, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      min-height: 42px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-ink);
+    }
+
+    /* ==========================================================================
+       СТАРТОВЫЙ ЭКРАН
+       ========================================================================== */
+    .hero-card {
+      text-align: center;
+      padding: 46px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-terracotta), var(--accent-gold));
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 5vw, 3.25rem);
+      margin: 22px auto 18px;
+      max-width: 700px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+
+    .preview-item {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .preview-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .preview-num {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .preview-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+      color: var(--text-ink);
+    }
+
+    .preview-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       ЭКРАН ТЕСТА
+       ========================================================================== */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-counter {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-terracotta));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-box {
+      animation: fadeSlideIn 0.32s ease forwards;
+    }
+
+    .question-text {
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+      margin-bottom: 24px;
+      line-height: 1.25;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      color: var(--text-ink);
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background: #FFFDF9;
+      border-color: var(--accent-gold);
+      transform: translateX(4px);
+      box-shadow: 0 4px 14px rgba(30, 42, 38, 0.05);
+    }
+
+    .option-btn.selected {
+      background: var(--accent-terracotta-soft);
+      border-color: var(--accent-terracotta);
+      box-shadow: 0 0 0 1px var(--accent-terracotta);
+    }
+
+    .option-marker {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover .option-marker {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .option-btn.selected .option-marker {
+      background: var(--accent-terracotta);
+      border-color: var(--accent-terracotta);
+      color: #FFFDF9;
+    }
+
+    /* ==========================================================================
+       ЭКРАН РЕЗУЛЬТАТА И ПРОФИЛЯ ГЕРОЯ
+       ========================================================================== */
+    .result-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .result-hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-gold));
+    }
+
+    .emblem-frame {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 0 0 5px var(--bg-card), 0 8px 20px rgba(30, 42, 38, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      margin: 0 auto;
+    }
+
+    .emblem-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .result-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .result-name {
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
+      margin-bottom: 4px;
+    }
+
+    .result-work {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .parenting-pill {
+      display: inline-block;
+      background: var(--accent-gold-soft);
+      color: var(--text-ink);
+      border: 1px solid rgba(196, 146, 70, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .result-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--text-ink);
+      border-left: 3px solid var(--accent-terracotta);
+      padding-left: 16px;
+      line-height: 1.4;
+    }
+
+    /* Спектр совпадений */
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spectrum-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spectrum-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .spectrum-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.92rem;
+    }
+
+    .spectrum-hero-name {
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+
+    .spectrum-type {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-left: 6px;
+    }
+
+    .spectrum-pct {
+      font-weight: 700;
+      color: var(--accent-terracotta);
+    }
+
+    .spectrum-bar-bg {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .spectrum-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-terracotta));
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spectrum-row:not(:first-child) .spectrum-bar-fill {
+      background: var(--accent-gold);
+      opacity: 0.78;
+    }
+
+    /* Сетка разбора */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .analysis-block {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .analysis-block.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .analysis-heading {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+      margin-bottom: 10px;
+    }
+
+    .analysis-text {
+      font-size: 0.95rem;
+      color: var(--text-ink);
+      line-height: 1.6;
+    }
+
+    .takeaway-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .takeaway-box strong {
+      color: var(--text-ink);
+    }
+
+    /* Книжная полка */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .book-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .book-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 3px;
+      background: var(--accent-gold);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .book-author {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-terracotta);
+    }
+
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-ink);
+    }
+
+    .book-reason {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       СПРАВОЧНИК ВСЕХ 6 ТИПОВ
+       ========================================================================== */
+    .directory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .dir-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: left;
+      width: 100%;
+    }
+
+    .dir-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .dir-emblem {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dir-emblem svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .dir-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      margin-bottom: 2px;
+    }
+
+    .dir-work {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .dir-type {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-terracotta);
+      line-height: 1.35;
+    }
+
+    /* Всплывающее уведомление (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-ink);
+      color: #FFFDF9;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(30, 42, 38, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Футер */
+    .app-footer {
+      margin-top: auto;
+      padding-top: 36px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: 16px 14px 48px;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      .hero-card {
+        padding: 32px 20px;
+      }
+
+      .preview-grid,
+      .books-grid,
+      .analysis-grid,
+      .directory-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .result-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 18px;
+      }
+
+      .result-quote {
+        text-align: left;
+      }
+
+      .emblem-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .hero-actions .btn,
+      .result-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== 1. СТАРТОВЫЙ ЭКРАН ==================== -->
+    <section id="screen-start" class="screen active" aria-label="Стартовый экран">
+      <div class="card hero-card">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Интерактивный тест-навигатор • Литература и психология
+        </div>
+
+        <h1 class="hero-title">Чей ты литературный двойник по типу воспитания?</h1>
+
+        <p class="hero-subtitle">
+          Семейные привычки, негласные правила и стиль воспитания незаметно формируют наш характер — точно так же, как они определили судьбы героев русской классики. Ответь на 10 вопросов о своём доме и узнай, с каким персонажем у вас общие корни.
+        </p>
+
+        <div class="preview-grid">
+          <div class="preview-item">
+            <div class="preview-num">01</div>
+            <div class="preview-title">10 вопросов о семье</div>
+            <div class="preview-desc">Реальные ситуации: конфликты, поддержка, личные границы и семейные традиции.</div>
+          </div>
+          <div class="preview-item">
+            <div class="preview-num">02</div>
+            <div class="preview-title">Разбор двойника</div>
+            <div class="preview-desc">Твой литературный спектр, сильные стороны характера и бережные зоны роста.</div>
+          </div>
+          <div class="preview-item">
+            <div class="preview-num">03</div>
+            <div class="preview-title">Персональная полка</div>
+            <div class="preview-desc">Подборка книг с объяснением, почему именно эти истории откликнутся тебе.</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-start-quiz">
+            Начать тест
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-open-directory">
+            Справочник типов воспитания
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ЭКРАН ТЕСТА ==================== -->
+    <section id="screen-quiz" class="screen" aria-label="Прохождение теста">
+      <div class="card">
+        <div class="quiz-header">
+          <button type="button" class="btn btn-ghost" id="btn-quiz-back">
+            ← Назад
+          </button>
+          <div class="quiz-counter" id="quiz-counter">Вопрос 1 из 10</div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="quiz-progress-bar">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="question-container" class="question-box">
+          <h2 class="question-text" id="question-text"></h2>
+          <div class="options-list" id="options-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ЭКРАН РЕЗУЛЬТАТА / ПРОФИЛЯ ==================== -->
+    <section id="screen-result" class="screen" aria-label="Результат теста">
+      <div class="result-stack" id="result-content">
+        <!-- Заполняется динамически через JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. СПРАВОЧНИК ВСЕХ 6 ТИПОВ ==================== -->
+    <section id="screen-directory" class="screen" aria-label="Справочник типов воспитания">
+      <div class="directory-header">
+        <div>
+          <h2 class="serif" style="font-size: 2.1rem;">Справочник типов воспитания</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Нажми на любого героя, чтобы открыть полный психологический разбор и список книг.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-dir-home">
+          ← На главную
+        </button>
+      </div>
+
+      <div class="directory-grid" id="directory-grid">
+        <!-- Заполняется динамически через JS -->
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      Литературно-психологический навигатор • Классика как зеркало семейных сценариев
+    </footer>
+  </div>
+
+  <!-- Уведомление о копировании -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Результат скопирован в буфер обмена</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         АВТОРСКИЕ SVG-ЭМБЛЕМЫ В КНИЖНО-ГРАВЮРНОМ СТИЛЕ
+         ======================================================================== */
+      const EMBLEMS = {
+        oblomov: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="#C49246" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Облако сна -->
+            <path d="M36 42C36 36.5 40.5 32 46 32C48.2 32 50.2 32.7 51.8 33.9C53.8 30.4 57.6 28 62 28C68.6 28 74 33.4 74 40C74 40.5 74 41 73.9 41.5C77.4 42.3 80 45.4 80 49C80 53.4 76.4 57 72 57H42C37.6 57 34 53.4 34 49C34 45.6 36 42.7 39 41.5" stroke="#1E2A26" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Чашка чая и блюдце -->
+            <path d="M40 72H74V77C74 84.7 67.7 91 60 91H54C46.3 91 40 84.7 40 77V72Z" fill="#F8F4EC" stroke="#A64B3C" stroke-width="2"/>
+            <path d="M74 75H79C82.3 75 85 77.7 85 81C85 84.3 82.3 87 79 87H73" stroke="#A64B3C" stroke-width="2" stroke-linecap="round"/>
+            <path d="M33 93H83" stroke="#1E2A26" stroke-width="2" stroke-linecap="round"/>
+            <!-- Пар -->
+            <path d="M51 66C51 63 53 62 53 59" stroke="#C49246" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M62 66C62 63 64 62 64 59" stroke="#C49246" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`,
+
+        shtolts: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="#C49246" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Карманные часы / компас дела -->
+            <circle cx="60" cy="64" r="28" fill="#F8F4EC" stroke="#1E2A26" stroke-width="2"/>
+            <circle cx="60" cy="64" r="22" stroke="#C49246" stroke-width="1.3"/>
+            <path d="M54 32H66M60 32V36" stroke="#1E2A26" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="60" cy="28" r="4" stroke="#A64B3C" stroke-width="1.8"/>
+            <!-- Стрелки -->
+            <path d="M60 64V48" stroke="#A64B3C" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M60 64L72 70" stroke="#1E2A26" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="60" cy="64" r="3" fill="#A64B3C"/>
+            <!-- Деления -->
+            <path d="M60 44V46M60 82V84M40 64H42M78 64H80" stroke="#1E2A26" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>`,
+
+        rostova: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="#C49246" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Цветущая ветвь и нота души -->
+            <path d="M34 86C46 76 58 62 66 36" stroke="#1E2A26" stroke-width="2" stroke-linecap="round"/>
+            <path d="M52 67C42 65 37 58 38 50C46 50 53 56 52 67Z" fill="#F8F4EC" stroke="#C49246" stroke-width="1.8"/>
+            <path d="M58 55C69 55 76 49 77 41C68 41 60 46 58 55Z" fill="#F8F4EC" stroke="#C49246" stroke-width="1.8"/>
+            <!-- Распустившийся бутон -->
+            <circle cx="68" cy="36" r="10" fill="#F8F4EC" stroke="#A64B3C" stroke-width="2"/>
+            <path d="M63 36C65 32 71 32 73 36C71 40 65 40 63 36Z" stroke="#A64B3C" stroke-width="1.5"/>
+            <!-- Нота -->
+            <path d="M78 79V61L89 58V75" stroke="#1E2A26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="75" cy="79" r="3.5" fill="#A64B3C"/>
+            <circle cx="86" cy="75" r="3.5" fill="#A64B3C"/>
+          </svg>`,
+
+        bolkonsky: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="#C49246" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Высокое небо Аустерлица и дуб -->
+            <path d="M60 24L62.5 31L70 33.5L62.5 36L60 43L57.5 36L50 33.5L57.5 31L60 24Z" fill="#C49246"/>
+            <!-- Ствол и крона дуба -->
+            <path d="M60 92V58" stroke="#1E2A26" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M60 72L47 62M60 68L73 59" stroke="#1E2A26" stroke-width="2" stroke-linecap="round"/>
+            <path d="M36 62C36 52 45 46 54 47C57 42 66 42 69 47C78 46 85 53 84 62C83 70 75 74 68 74H52C43 74 36 69 36 62Z" stroke="#A64B3C" stroke-width="2" fill="rgba(248,244,236,0.7)"/>
+            <path d="M44 92H76" stroke="#1E2A26" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`,
+
+        onegin: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="#C49246" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Цилиндр и перо -->
+            <path d="M35 66H85" stroke="#1E2A26" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M43 66L46 34H74L77 66" fill="#F8F4EC" stroke="#1E2A26" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M44.5 58H75.5" stroke="#A64B3C" stroke-width="3"/>
+            <!-- Лорнет -->
+            <circle cx="52" cy="81" r="8" stroke="#C49246" stroke-width="2"/>
+            <path d="M60 81L74 87" stroke="#C49246" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+
+        grinev: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="#C49246" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Гербовый щит чести и компас -->
+            <path d="M60 28L84 37V59C84 75 73.5 87 60 93C46.5 87 36 75 36 59V37L60 28Z" fill="#F8F4EC" stroke="#1E2A26" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M60 36L77 42.5V58.5C77 70.5 69.5 79.5 60 84.5C50.5 79.5 43 70.5 43 58.5V42.5L60 36Z" stroke="#C49246" stroke-width="1.3"/>
+            <!-- Звезда компаса внутри щита -->
+            <path d="M60 45L63.5 56.5L75 60L63.5 63.5L60 75L56.5 63.5L45 60L56.5 56.5L60 45Z" fill="#A64B3C"/>
+          </svg>`
+      };
+
+      /* ========================================================================
+         БАЗА ДАННЫХ: 6 ЛИТЕРАТУРНЫХ АРХЕТИПОВ
+         ======================================================================== */
+      const ARCHETYPES = {
+        oblomov: {
+          id: 'oblomov',
+          name: 'Илья Ильич Обломов',
+          work: 'И. А. Гончаров «Обломов»',
+          parentingType: 'Гиперопека и культ комфорта («тепличная забота»)',
+          shortType: 'Гиперопека и уют',
+          quote: '«Труд у них был наказанием, наложенным еще на праотцев...»',
+          familySetup: 'В такой семье главная ценность — безопасность, покой и защита ребёнка от любых жизненных бурь. Близкие стремятся «подстелить соломку», заранее решить сложные задачи и уберечь от разочарований. Внешний мир нередко воспринимается как суетливый и тревожный, а дом — как единственное по-настоящему надёжное убежище.',
+          strengths: 'Тонкая душевная организация, глубокая доброта, искренность и развитая эмпатия. Ты умеешь создавать вокруг себя атмосферу тепла, ценишь красоту простых моментов, обладаешь богатым воображением и редко идёшь по головам ради пустых амбиций.',
+          growth: 'Привычка к тому, что трудности решаются сами или с помощью других, может рождать страх ошибок и откладывание важных шагов. Иногда проще прожить смелый сценарий в мечтах, чем рискнуть в реальности.',
+          takeaway: 'Попробуй начинать перемены с микрошагов, не требуя от себя мгновенного подвига: действие, даже самое маленькое, быстро снимает тревогу перед неизвестностью.',
+          books: [
+            {
+              author: 'И. А. Гончаров',
+              title: '«Обломов»',
+              reason: 'Особенно глава «Сон Обломова»: она удивительно точно показывает, как искренняя родительская любовь незаметно превращается в золотую клетку.'
+            },
+            {
+              author: 'Ф. М. Достоевский',
+              title: '«Белые ночи»',
+              reason: 'Тонкая история о мечтателе, который живёт в мире собственных образов и учится выходить навстречу живой реальности.'
+            },
+            {
+              author: 'И. С. Тургенев',
+              title: '«Ася»',
+              reason: 'Книга о том, как нерешительность и страх сделать шаг вовремя могут стоить самого важного чувства в жизни.'
+            }
+          ]
+        },
+
+        shtolts: {
+          id: 'shtolts',
+          name: 'Андрей Штольц',
+          work: 'И. А. Гончаров «Обломов»',
+          parentingType: 'Авторитетный баланс дисциплины и творчества',
+          shortType: 'Баланс труда и развития',
+          quote: '«Труд — образ, содержание, стихия и цель жизни...»',
+          familySetup: 'Воспитание строилось на гармоничном сочетании порядка и душевного богатства: в доме уважали системность, ответственность и умение доводить дело до конца, но при этом поддерживали любознательность, культуру, музыку и веру в собственные силы ребёнка.',
+          strengths: 'Целеустремлённость, надёжность, ясный ум и редкое умение превращать мечты в конкретный план. Ты умеешь опираться на себя, не боишься сложных задач и при этом сохраняешь вкус к жизни, путешествиям и настоящей дружбе.',
+          growth: 'Высокая планка эффективности иногда оборачивается трудоголизмом и нетерпеливостью к тем, кто живёт в более медленном ритме. Бывает непросто позволить себе «просто быть» без списка задач и измеримого результата.',
+          takeaway: 'Помни, что отдых и созерцание — не потеря времени, а топливо для новых смыслов. Позволяй себе иногда не оптимизировать жизнь, а просто проживать её.',
+          books: [
+            {
+              author: 'И. А. Гончаров',
+              title: '«Обломов»',
+              reason: 'Контраст между Штольцем и Обломовым помогает увидеть, как два разных стиля воспитания формируют противоположные жизненные стратегии.'
+            },
+            {
+              author: 'Ч. Диккенс',
+              title: '«Дэвид Копперфильд»',
+              reason: 'Вдохновляющий роман взросления о том, как трудолюбие, стойкость и доброе сердце помогают выстроить собственную судьбу.'
+            },
+            {
+              author: 'Дж. Лондон',
+              title: '«Мартин Иден»',
+              reason: 'Сильная история о невероятной воле к саморазвитию — и одновременно важное напоминание о том, зачем нужны душевные ориентиры.'
+            }
+          ]
+        },
+
+        rostova: {
+          id: 'rostova',
+          name: 'Наташа Ростова',
+          work: 'Л. Н. Толстой «Война и мир»',
+          parentingType: 'Демократичное тепло и безусловное принятие',
+          shortType: 'Тепло и принятие',
+          quote: 'В доме, где царит «мысль семейная», человека любят не за заслуги, а просто за то, что он есть.',
+          familySetup: 'Твой дом — это пространство эмоциональной открытости, доверия и живых традиций. Здесь принято делиться переживаниями, смеяться вместе, принимать гостей и чувствовать, что семья всегда остаётся безопасной гаванью, куда можно вернуться в любой момент.',
+          strengths: 'Искренность, природная харизма, интуитивное понимание людей и способность любить всей душой. Ты приносишь в любую компанию жизнь и тепло, умеешь радоваться настоящему моменту и глубоко сопереживать близким.',
+          growth: 'Высокая эмоциональная включённость иногда ведёт к импульсивным решениям и сильной зависимости от настроения и одобрения окружающих. В моменты перемен может не хватать холодного расчёта и чётких личных границ.',
+          takeaway: 'Твоя чуткость — огромный дар. Учись время от времени делать паузу перед важным выбором, чтобы сердце и разум успели договориться.',
+          books: [
+            {
+              author: 'Л. Н. Толстой',
+              title: '«Война и мир»',
+              reason: 'Сцены в доме Ростовых — эталонный портрет семьи, где любовь и открытость дают героям силы пройти через любые испытания.'
+            },
+            {
+              author: 'Л. М. Олкотт',
+              title: '«Маленькие женщины»',
+              reason: 'Тёплый и светлый роман о сестринской поддержке, семейных традициях и поиске собственного пути без потери душевности.'
+            },
+            {
+              author: 'Х. Ли',
+              title: '«Убить пересмешника»',
+              reason: 'Пронзительный пример уважительного, демократичного воспитания, которое учит детей смелости и состраданию.'
+            }
+          ]
+        },
+
+        bolkonsky: {
+          id: 'bolkonsky',
+          name: 'Князь Андрей Болконский',
+          work: 'Л. Н. Толстой «Война и мир»',
+          parentingType: 'Авторитарная строгость и культ высоких стандартов',
+          shortType: 'Строгость и высокие стандарты',
+          quote: '«Есть только две добродетели: деятельность и ум».',
+          familySetup: 'В семье царили дисциплина, порядок и высокая планка требований. Чувства не было принято выставлять напоказ — любовь выражалась через строгость, заботу о развитии ума и стремление вырастить сильного, безупречного человека, верного долгу и чести.',
+          strengths: 'Сильный характер, аналитический ум, независимость суждений и внутренняя принципиальность. Ты не поддаёшься пустой суете, умеешь держать слово и ставишь перед собой по-настоящему достойные цели.',
+          growth: 'Привычка соответствовать строгим стандартам нередко превращается в жёсткую самокритику, перфекционизм и эмоциональную сдержанность. Бывает трудно показать уязвимость и попросить о помощи, даже когда она действительно нужна.',
+          takeaway: 'Настоящая сила не исключает мягкости. Позволь себе и близким право на несовершенство — за строгостью часто скрывается глубокая потребность в тепле.',
+          books: [
+            {
+              author: 'Л. Н. Толстой',
+              title: '«Война и мир»',
+              reason: 'Линия семьи Болконских в Лысых Горах гениально раскрывает, как суровая отцовская любовь формирует гордый, но ранимый характер.'
+            },
+            {
+              author: 'И. С. Тургенев',
+              title: '«Отцы и дети»',
+              reason: 'Острый разговор о конфликте поколений, силе принципов и о том, как разум сталкивается с живыми чувствами.'
+            },
+            {
+              author: 'А. Н. Островский',
+              title: '«Гроза»',
+              reason: 'Яркое исследование того, как жёсткий семейный уклад и авторитарное давление влияют на внутреннюю свободу человека.'
+            }
+          ]
+        },
+
+        onegin: {
+          id: 'onegin',
+          name: 'Евгений Онегин',
+          work: 'А. С. Пушкин «Евгений Онегин»',
+          parentingType: 'Дистанция, светский формализм и ранняя свобода (гипоопека)',
+          shortType: 'Дистанция и ранняя свобода',
+          quote: '«Мы все учились понемногу чему-нибудь и как-нибудь...»',
+          familySetup: 'Внешне всё могло выглядеть благополучно и свободно, но глубокого эмоционального контакта со старшими часто не хватало. Тебе рано дали самостоятельность, и ты привык(ла) разбираться в жизни, правилах и собственных чувствах самостоятельно.',
+          strengths: 'Независимость, тонкий вкус, критический взгляд на чужие шаблоны и высокая самодостаточность. Ты быстро замечаешь фальшь, ценишь личное пространство и умеешь сохранять трезвую голову там, где другие поддаются эмоциям.',
+          growth: 'Ранняя эмоциональная дистанция может приводить к «хандре», усталости от поверхностного общения и осторожности перед глубокой близостью. Иногда защита в виде иронии мешает вовремя разглядеть искреннее чувство.',
+          takeaway: 'Твоя свобода — важная опора, но близость не обязательно означает потерю себя. Рискнуть довериться и впустить в жизнь живой интерес — лучший способ победить внутреннюю скуку.',
+          books: [
+            {
+              author: 'А. С. Пушкин',
+              title: '«Евгений Онегин»',
+              reason: 'Изящный и глубокий портрет человека, которому с детства дали свободу, но не показали, как находить смысл и тепло в близости.'
+            },
+            {
+              author: 'М. Ю. Лермонтов',
+              title: '«Герой нашего времени»',
+              reason: 'Психологический разбор внутреннего одиночества, блестящего ума и поиска подлинных чувств.'
+            },
+            {
+              author: 'Дж. Д. Сэлинджер',
+              title: '«Над пропастью во ржи»',
+              reason: 'Искренний взгляд на взросление, неприятие фальши и острую потребность быть по-настоящему услышанным.'
+            }
+          ]
+        },
+
+        grinev: {
+          id: 'grinev',
+          name: 'Пётр Гринёв',
+          work: 'А. С. Пушкин «Капитанская дочка»',
+          parentingType: 'Традиционно-ценностное воспитание («береги честь смолоду»)',
+          shortType: 'Честь, долг и традиции',
+          quote: '«Береги платье снову, а честь смолоду».',
+          familySetup: 'Воспитание опиралось на ясный нравственный компас, уважение к данному слову, старшим и семейным традициям. Тебя не держали в тепличных условиях, а достаточно рано доверили взрослую ответственность, чтобы характер закалился в реальных поступках.',
+          strengths: 'Порядочность, верность принципам, смелость в сложных моральных выборах и умение быть благодарным. На тебя можно положиться в трудную минуту — ты не предашь и не свернёшь с пути ради сиюминутной выгоды.',
+          growth: 'Сильное чувство долга и прямолинейность иногда мешают проявлять гибкость там, где ситуация не делится строго на чёрное и белое. Бывает сложно ставить собственные интересы выше ожиданий семьи.',
+          takeaway: 'Твой внутренний стержень вызывает глубокое уважение. Сохраняя верность принципам, не забывай прислушиваться и к собственным желаниям — зрелая честь всегда дружит с мудростью.',
+          books: [
+            {
+              author: 'А. С. Пушкин',
+              title: '«Капитанская дочка»',
+              reason: 'История о том, как одно родительское напутствие становится нравственной опорой в самых суровых исторических бурях.'
+            },
+            {
+              author: 'Л. Н. Толстой',
+              title: '«Детство»',
+              reason: 'Тонкое воспоминание о взрослении, первых нравственных уроках и ценности семейной памяти.'
+            },
+            {
+              author: 'М. Горький',
+              title: '«Детство»',
+              reason: 'Сильная книга о том, как в непростых жизненных обстоятельствах формируется стойкость, достоинство и вера в добро.'
+            }
+          ]
+        }
+      };
+
+      const ARCHETYPE_ORDER = ['oblomov', 'shtolts', 'rostova', 'bolkonsky', 'onegin', 'grinev'];
+
+      /* ========================================================================
+         10 ПРОДУМАННЫХ ВОПРОСОВ (основной тип +2, смежный +1)
+         ======================================================================== */
+      const QUESTIONS = [
+        {
+          id: 1,
+          text: 'Как в вашей семье обычно решают спорные вопросы и конфликты?',
+          options: [
+            { text: 'Старшие стараются сгладить углы и всё уладить сами, лишь бы дома был покой и никто не расстраивался.', primary: 'oblomov', secondary: 'rostova' },
+            { text: 'Садимся за стол, спокойно разбираем аргументы и ищем разумный, конструктивный план действий.', primary: 'shtolts', secondary: 'bolkonsky' },
+            { text: 'Можем поспорить эмоционально, но быстро отходим, обнимаемся и договариваемся по душам.', primary: 'rostova', secondary: 'oblomov' },
+            { text: 'Последнее слово остаётся за авторитетом старших: правила и порядок важнее долгих препирательств.', primary: 'bolkonsky', secondary: 'grinev' },
+            { text: 'Предпочитаем не углубляться в острые темы — каждый остаётся при своём мнении и дистанцируется.', primary: 'onegin', secondary: 'bolkonsky' },
+            { text: 'Опираемся на семейные принципы и чувство справедливости: важно поступить по совести, даже если это непросто.', primary: 'grinev', secondary: 'shtolts' }
+          ]
+        },
+        {
+          id: 2,
+          text: 'Как дома реагируют на твои ошибки или неудачи?',
+          options: [
+            { text: 'Сразу жалеют, оберегают от лишнего стресса и предлагают взять часть забот на себя.', primary: 'oblomov', secondary: 'rostova' },
+            { text: 'Поддерживают, но предлагают спокойно разобрать причины, чтобы в следующий раз получилось лучше.', primary: 'shtolts', secondary: 'grinev' },
+            { text: 'Напоминают, что любят меня любым(ой), и помогают пережить обиду тёплым разговором.', primary: 'rostova', secondary: 'oblomov' },
+            { text: 'Реагируют строго: ошибка — повод подтянуть дисциплину и стать требовательнее к себе.', primary: 'bolkonsky', secondary: 'shtolts' },
+            { text: 'Реагируют сдержанно и отстранённо — считается, что я сам(а) должен(на) с этим разобраться.', primary: 'onegin', secondary: 'bolkonsky' },
+            { text: 'Говорят прямо, без прикрас, но учат держать удар и исправлять промах собственными поступками.', primary: 'grinev', secondary: 'bolkonsky' }
+          ]
+        },
+        {
+          id: 3,
+          text: 'Сколько самостоятельности тебе давали с детства в быту и решениях?',
+          options: [
+            { text: 'Немного: многое делали за меня, чтобы я не уставал(а) и не сталкивался(лась) с лишними трудностями.', primary: 'oblomov', secondary: 'rostova' },
+            { text: 'Постепенно и осмысленно: доверяли задачи по возрасту и учили планировать своё время.', primary: 'shtolts', secondary: 'grinev' },
+            { text: 'Достаточно много, но всегда с ощущением, что за спиной есть тёплая поддержка семьи.', primary: 'rostova', secondary: 'shtolts' },
+            { text: 'Свобода была строго очерчена правилами: сначала обязанности и результат, потом личные дела.', primary: 'bolkonsky', secondary: 'grinev' },
+            { text: 'Очень много и довольно рано — скорее потому, что у каждого в семье была своя отдельная жизнь.', primary: 'onegin', secondary: 'shtolts' },
+            { text: 'Рано приучали к взрослой ответственности: за свои слова и решения нужно отвечать самостоятельно.', primary: 'grinev', secondary: 'bolkonsky' }
+          ]
+        },
+        {
+          id: 4,
+          text: 'Что в вашей семье чаще всего ставят на первое место?',
+          options: [
+            { text: 'Домашний уют, спокойствие, вкусный обед и отсутствие лишних потрясений.', primary: 'oblomov', secondary: 'rostova' },
+            { text: 'Развитие, трудолюбие, образование и умение реализовать свой потенциал.', primary: 'shtolts', secondary: 'bolkonsky' },
+            { text: 'Любовь, близость, искренность и радость от того, что мы вместе.', primary: 'rostova', secondary: 'oblomov' },
+            { text: 'Высокую планку, самообладание, репутацию и безупречность в делах.', primary: 'bolkonsky', secondary: 'grinev' },
+            { text: 'Внешнее благополучие, личную независимость и умение держать лицо.', primary: 'onegin', secondary: 'bolkonsky' },
+            { text: 'Честность, верность слову, уважение к корням и порядочность.', primary: 'grinev', secondary: 'rostova' }
+          ]
+        },
+        {
+          id: 5,
+          text: 'Как дома принято выражать эмоции (радость, грусть, злость)?',
+          options: [
+            { text: 'Мягко и бережно: сильных бурь стараются избегать, чтобы не нарушать спокойную атмосферу.', primary: 'oblomov', secondary: 'onegin' },
+            { text: 'Уравновешенно: чувства уважают, но учат не терять из-за них ясность ума.', primary: 'shtolts', secondary: 'grinev' },
+            { text: 'Открыто и ярко: у нас не стесняются ни звонкого смеха, ни слёз, ни объятий.', primary: 'rostova', secondary: 'oblomov' },
+            { text: 'Сдержанно: лишняя чувствительность воспринимается как слабость, важно владеть собой.', primary: 'bolkonsky', secondary: 'onegin' },
+            { text: 'Прохладно и с иронией: глубокие переживания редко выносятся на семейное обсуждение.', primary: 'onegin', secondary: 'bolkonsky' },
+            { text: 'Просто и достойно: радость делят с близкими, а трудности переносят стойко, без жалоб.', primary: 'grinev', secondary: 'shtolts' }
+          ]
+        },
+        {
+          id: 6,
+          text: 'Как родители или старшие относятся к твоему выбору будущего и увлечений?',
+          options: [
+            { text: 'Переживают, чтобы путь был спокойным и безопасным, без лишних рисков и перегрузок.', primary: 'oblomov', secondary: 'rostova' },
+            { text: 'Поддерживают интересы и помогают превратить увлечение в серьёзное, перспективное дело.', primary: 'shtolts', secondary: 'rostova' },
+            { text: 'Искренне радуются тому, от чего у меня горят глаза, и верят в мой выбор.', primary: 'rostova', secondary: 'shtolts' },
+            { text: 'Ожидают масштабных и статусных целей — полумеры и «просто хобби» воспринимаются скептически.', primary: 'bolkonsky', secondary: 'shtolts' },
+            { text: 'Почти не вмешиваются: выбор полностью за мной, но и глубокого интереса к деталям немного.', primary: 'onegin', secondary: 'shtolts' },
+            { text: 'Важно, чтобы дело было достойным, приносило пользу и не противоречило семейным ценностям.', primary: 'grinev', secondary: 'bolkonsky' }
+          ]
+        },
+        {
+          id: 7,
+          text: 'Как обычно проходят семейные вечера и выходные?',
+          options: [
+            { text: 'Неспешно и уютно: долгие чаепития, фильмы, отдых дома без всякой спешки.', primary: 'oblomov', secondary: 'rostova' },
+            { text: 'Насыщенно и с пользой: прогулки, выставки, спорт, совместные проекты или чтение.', primary: 'shtolts', secondary: 'rostova' },
+            { text: 'Шумно и душевно: гости, музыка, общие игры, разговоры обо всём на свете.', primary: 'rostova', secondary: 'oblomov' },
+            { text: 'По заведённому распорядку: у каждого есть полезное занятие, праздность не поощряется.', primary: 'bolkonsky', secondary: 'shtolts' },
+            { text: 'Каждый проводит время в своём пространстве и по своим планам — пересекаемся по необходимости.', primary: 'onegin', secondary: 'bolkonsky' },
+            { text: 'В тёплых традициях: общие обеды, помощь по хозяйству, разговоры со старшим поколением.', primary: 'grinev', secondary: 'rostova' }
+          ]
+        },
+        {
+          id: 8,
+          text: 'Что чаще звучит в доме в качестве похвалы или поддержки?',
+          options: [
+            { text: '«Не перетруждайся, отдохни, мы обо всём позаботимся».', primary: 'oblomov', secondary: 'rostova' },
+            { text: '«Отличная работа! Видно, сколько сил и ума ты в это вложил(а)».', primary: 'shtolts', secondary: 'bolkonsky' },
+            { text: '«Мы так тобой гордимся и очень тебя любим — просто за то, что ты у нас есть».', primary: 'rostova', secondary: 'oblomov' },
+            { text: '«Неплохо, но ты способен(на) на большее — не останавливайся на достигнутом».', primary: 'bolkonsky', secondary: 'shtolts' },
+            { text: 'Хвалят редко и вскользь — в семье не принято рассыпаться в комплиментах.', primary: 'onegin', secondary: 'bolkonsky' },
+            { text: '«Ты поступил(а) честно и достойно — на тебя можно положиться».', primary: 'grinev', secondary: 'shtolts' }
+          ]
+        },
+        {
+          id: 9,
+          text: 'Какое правило в семье кажется самым заметным?',
+          options: [
+            { text: 'Главное — чтобы все были сыты, здоровы и в полном комфорте.', primary: 'oblomov', secondary: 'rostova' },
+            { text: 'Делу — время, потехе — час: уважай труд и не трать жизнь впустую.', primary: 'shtolts', secondary: 'grinev' },
+            { text: 'Семья всегда вместе: что бы ни случилось, мы на стороне друг друга.', primary: 'rostova', secondary: 'grinev' },
+            { text: 'Дисциплина и самоконтроль прежде всего: не позволяй себе распускаться.', primary: 'bolkonsky', secondary: 'shtolts' },
+            { text: 'Не нарушай чужие границы и не требуй лишнего внимания.', primary: 'onegin', secondary: 'bolkonsky' },
+            { text: 'Дал слово — держи, уважай старших и не роняй своего достоинства.', primary: 'grinev', secondary: 'bolkonsky' }
+          ]
+        },
+        {
+          id: 10,
+          text: 'Если представить твой «дом детства» одним образом, какой он?',
+          options: [
+            { text: 'Тёплый, тихий сад с мягким пледом и запахом свежей выпечки, куда не долетает шум мира.', primary: 'oblomov', secondary: 'rostova' },
+            { text: 'Светлый кабинет с книгами, глобусом и открытым окном, из которого хочется идти покорять мир.', primary: 'shtolts', secondary: 'grinev' },
+            { text: 'Большая гостиная с живой музыкой, смехом, распахнутыми дверями и тёплым светом ламп.', primary: 'rostova', secondary: 'oblomov' },
+            { text: 'Строгая старинная усадьба с высокими потолками, часами с боем и идеальным порядком.', primary: 'bolkonsky', secondary: 'grinev' },
+            { text: 'Стильная, просторная квартира с полуприкрытыми шторами, где красиво, но немного прохладно.', primary: 'onegin', secondary: 'bolkonsky' },
+            { text: 'Крепкий родовой дом с семейными портретами, где хранят память и передают традиции.', primary: 'grinev', secondary: 'rostova' }
+          ]
+        }
+      ];
+
+      /* ========================================================================
+         СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+         ======================================================================== */
+      const state = {
+        currentQuestionIndex: 0,
+        shuffledQuestions: [],
+        answers: [], // массив выбранных option объектов по индексу вопроса
+        lastResultSummaryText: ''
+      };
+
+      /* ========================================================================
+         ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+         ======================================================================== */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(el => {
+          el.classList.remove('active');
+        });
+        const target = document.getElementById(screenId);
+        if (target) {
+          target.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast('Результат скопирован в буфер обмена');
+        } catch (err) {
+          showToast('Не удалось скопировать текст');
+        }
+      }
+
+      /* ========================================================================
+         ЛОГИКА ТЕСТА
+         ======================================================================== */
+      function startQuiz() {
+        state.currentQuestionIndex = 0;
+        state.answers = new Array(QUESTIONS.length).fill(null);
+        // Перемешиваем варианты ответов внутри каждого вопроса
+        state.shuffledQuestions = QUESTIONS.map(q => ({
+          ...q,
+          options: shuffleArray(q.options)
+        }));
+        renderQuestion();
+        showScreen('screen-quiz');
+      }
+
+      function renderQuestion() {
+        const idx = state.currentQuestionIndex;
+        const total = state.shuffledQuestions.length;
+        const q = state.shuffledQuestions[idx];
+
+        document.getElementById('quiz-counter').textContent = `Вопрос ${idx + 1} из ${total}`;
+        const pct = ((idx + 1) / total) * 100;
+        document.getElementById('quiz-progress-fill').style.width = `${pct}%`;
+        document.getElementById('quiz-progress-bar').setAttribute('aria-valuenow', String(idx + 1));
+
+        const container = document.getElementById('question-container');
+        // Перезапуск плавной анимации смены вопроса
+        container.style.animation = 'none';
+        container.offsetHeight; // reflow
+        container.style.animation = null;
+
+        document.getElementById('question-text').textContent = q.text;
+
+        const listEl = document.getElementById('options-list');
+        listEl.innerHTML = '';
+
+        const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
+        const savedAnswer = state.answers[idx];
+
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          if (savedAnswer && savedAnswer.text === opt.text) {
+            btn.classList.add('selected');
+          }
+
+          btn.innerHTML = `
+            <span class="option-marker">${letters[optIdx]}</span>
+            <span>${opt.text}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            state.answers[idx] = opt;
+            // Подсветка выбора перед переходом
+            listEl.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            setTimeout(() => {
+              if (state.currentQuestionIndex < total - 1) {
+                state.currentQuestionIndex++;
+                renderQuestion();
+              } else {
+                calculateAndShowResult();
+              }
+            }, 180);
+          });
+
+          listEl.appendChild(btn);
+        });
+      }
+
+      function handleQuizBack() {
+        if (state.currentQuestionIndex > 0) {
+          state.currentQuestionIndex--;
+          renderQuestion();
+        } else {
+          showScreen('screen-start');
+        }
+      }
+
+      /* ========================================================================
+         РАСЧЁТ РЕЗУЛЬТАТА И РЕНДЕР ПРОФИЛЯ
+         ======================================================================== */
+      function calculateAndShowResult() {
+        const scores = {};
+        ARCHETYPE_ORDER.forEach(id => { scores[id] = 0; });
+
+        let totalPoints = 0;
+        state.answers.forEach(ans => {
+          if (!ans) return;
+          if (scores[ans.primary] !== undefined) {
+            scores[ans.primary] += 2;
+            totalPoints += 2;
+          }
+          if (ans.secondary && scores[ans.secondary] !== undefined) {
+            scores[ans.secondary] += 1;
+            totalPoints += 1;
+          }
+        });
+
+        const ranked = ARCHETYPE_ORDER
+          .map(id => ({
+            id,
+            score: scores[id],
+            pct: totalPoints > 0 ? Math.round((scores[id] / totalPoints) * 100) : 0
+          }))
+          .sort((a, b) => b.score - a.score);
+
+        const top3 = ranked.slice(0, 3);
+        // Нормализуем проценты топ-3 так, чтобы они наглядно отражали долю внутри спектра
+        const top3Sum = top3.reduce((acc, item) => acc + item.score, 0) || 1;
+        const spectrum = top3.map(item => ({
+          ...item,
+          displayPct: Math.round((item.score / top3Sum) * 100)
+        }));
+
+        const mainHero = ARCHETYPES[spectrum[0].id];
+
+        // Текст для копирования
+        state.lastResultSummaryText =
+          `Мой литературный двойник по типу воспитания — ${mainHero.name} (${mainHero.work})!\n` +
+          `Тип воспитания: ${mainHero.parentingType}.\n` +
+          `Мой спектр: ${spectrum.map(s => `${ARCHETYPES[s.id].name} (${s.displayPct}%)`).join(', ')}.\n` +
+          `Что почитать: ${mainHero.books.map(b => `${b.author} ${b.title}`).join('; ')}.`;
+
+        renderHeroProfile(mainHero, { spectrum, fromDirectory: false });
+        showScreen('screen-result');
+      }
+
+      function renderHeroProfile(hero, { spectrum = null, fromDirectory = false } = {}) {
+        const container = document.getElementById('result-content');
+
+        const spectrumHtml = spectrum ? `
+          <div class="card">
+            <h3 class="section-title">Твой литературный спектр</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px;">
+              Воспитание редко бывает однотонным — ниже показаны три литературных архетипа, чьи семейные установки откликнулись тебе сильнее всего.
+            </p>
+            <div class="spectrum-list">
+              ${spectrum.map(item => {
+                const h = ARCHETYPES[item.id];
+                return `
+                  <div class="spectrum-row">
+                    <div class="spectrum-meta">
+                      <div>
+                        <span class="spectrum-hero-name">${h.name}</span>
+                        <span class="spectrum-type">• ${h.shortType}</span>
+                      </div>
+                      <span class="spectrum-pct">${item.displayPct}%</span>
+                    </div>
+                    <div class="spectrum-bar-bg">
+                      <div class="spectrum-bar-fill" style="width: ${item.displayPct}%;"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const actionsHtml = fromDirectory ? `
+          <div class="result-actions">
+            <button type="button" class="btn btn-secondary" id="btn-back-to-dir">← Вернуться в справочник</button>
+            <button type="button" class="btn btn-primary" id="btn-dir-start-test">Пройти тест и узнать свой тип</button>
+          </div>
+        ` : `
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy-result">Скопировать результат</button>
+            <button type="button" class="btn btn-secondary" id="btn-retake-quiz">Пройти тест заново</button>
+            <button type="button" class="btn btn-secondary" id="btn-compare-all">Сравнить все 6 типов</button>
+          </div>
+        `;
+
+        container.innerHTML = `
+          <div class="card result-hero">
+            <div class="emblem-frame">${EMBLEMS[hero.id]}</div>
+            <div>
+              <div class="result-label">${fromDirectory ? 'Профиль литературного архетипа' : 'Твой литературный двойник'}</div>
+              <h2 class="result-name">${hero.name}</h2>
+              <div class="result-work">${hero.work}</div>
+              <div class="parenting-pill">${hero.parentingType}</div>
+              <blockquote class="result-quote">${hero.quote}</blockquote>
+            </div>
+          </div>
+
+          ${spectrumHtml}
+
+          <div class="card">
+            <h3 class="section-title">Психологический разбор</h3>
+            <div class="analysis-grid">
+              <div class="analysis-block full-width">
+                <div class="analysis-heading">Семейные установки</div>
+                <p class="analysis-text">${hero.familySetup}</p>
+              </div>
+              <div class="analysis-block">
+                <div class="analysis-heading">Сильные стороны</div>
+                <p class="analysis-text">${hero.strengths}</p>
+              </div>
+              <div class="analysis-block">
+                <div class="analysis-heading">На что обратить внимание</div>
+                <p class="analysis-text">${hero.growth}</p>
+                <div class="takeaway-box">
+                  <strong>Практический вывод:</strong> ${hero.takeaway}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">Что почитать: персональный навигатор</h3>
+            <div class="books-grid">
+              ${hero.books.map(book => `
+                <article class="book-card">
+                  <div class="book-author">${book.author}</div>
+                  <div class="book-title">${book.title}</div>
+                  <p class="book-reason">${book.reason}</p>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+
+          ${actionsHtml}
+        `;
+
+        // Привязываем обработчики кнопок
+        if (fromDirectory) {
+          document.getElementById('btn-back-to-dir').addEventListener('click', openDirectory);
+          document.getElementById('btn-dir-start-test').addEventListener('click', startQuiz);
+        } else {
+          document.getElementById('btn-copy-result').addEventListener('click', () => {
+            copyToClipboard(state.lastResultSummaryText);
+          });
+          document.getElementById('btn-retake-quiz').addEventListener('click', startQuiz);
+          document.getElementById('btn-compare-all').addEventListener('click', openDirectory);
+        }
+      }
+
+      /* ========================================================================
+         СПРАВОЧНИК ВСЕХ 6 ТИПОВ
+         ======================================================================== */
+      function openDirectory() {
+        const grid = document.getElementById('directory-grid');
+        grid.innerHTML = '';
+
+        ARCHETYPE_ORDER.forEach(id => {
+          const hero = ARCHETYPES[id];
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'dir-card';
+          card.innerHTML = `
+            <div class="dir-emblem">${EMBLEMS[hero.id]}</div>
+            <div>
+              <div class="dir-name">${hero.name}</div>
+              <div class="dir-work">${hero.work}</div>
+              <div class="dir-type">${hero.parentingType}</div>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            renderHeroProfile(hero, { spectrum: null, fromDirectory: true });
+            showScreen('screen-result');
+          });
+          grid.appendChild(card);
+        });
+
+        showScreen('screen-directory');
+      }
+
+      /* ========================================================================
+         ИНИЦИАЛИЗАЦИЯ СОБЫТИЙ
+         ======================================================================== */
+      document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
+      document.getElementById('btn-open-directory').addEventListener('click', openDirectory);
+      document.getElementById('btn-quiz-back').addEventListener('click', handleQuizBack);
+      document.getElementById('btn-dir-home').addEventListener('click', () => showScreen('screen-start'));
+    })();
+  </script>
+</body>
+</html>
